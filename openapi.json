@@ -14,7 +14,7 @@
     "/banger/{style}": {
       "get": {
         "operationId": "get_banger_details",
-        "summary": "Get banger details by style",
+        "summary": "Find catalog entries by a case-insensitive style or name substring",
         "parameters": [
           {
             "name": "style",
@@ -28,7 +28,18 @@
         ],
         "responses": {
           "200": {
-            "description": "A list of bangers matching the style"
+            "description": "An array of matches, or an object with an error message when no entries match."
+          }
+        }
+      }
+    },
+    "/bangers": {
+      "get": {
+        "operationId": "get_banger_catalog",
+        "summary": "Read the reference catalog",
+        "responses": {
+          "200": {
+            "description": "An object containing the products and categories arrays"
           }
         }
       }

@@ -1,0 +1,5 @@
+# Public application releases
+
+Keep the public reference page and API examples derived from the catalog used by the running application. Preserve existing endpoint response shapes. The active catalog matches the five-product, seven-category production snapshot. The previous malformed import is preserved in pending/catalog-import.txt for reconciliation. Do not treat entries in that import as current inventory.
+
+Give each new public HTML page a permanent HTTPS self-canonical, an ordinary internal link, an XML sitemap entry, and meaningful initial HTML. Test the public routes, working search examples and their source agreement with npm ci and npm test before release. Extend the route tests with each change. Keep private data and personal settings outside the reference and sitemap. Preserve any crawler-specific privacy and training directives. After a deployment, check the live page, links, API responses, sitemap and robots policy, including search access for Googlebot, Bingbot and OAI-SearchBot.
