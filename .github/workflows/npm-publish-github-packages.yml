@@ -4,6 +4,9 @@
 name: Node.js Package
 
 on:
+  push:
+    branches: [main]
+  pull_request:
   release:
     types: [created]
 
@@ -19,6 +22,7 @@ jobs:
       - run: npm test
 
   publish-gpr:
+    if: github.event_name == 'release'
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -29,8 +33,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          registry-url: https://dabbing-api.onrender.com/
+          registry-url: https://npm.pkg.github.com/
       - run: npm ci
-      - run: npm publish
+      - run: npm pkg set name="@vapebrat/banger-api"
+      - run: npm publish --registry=https://npm.pkg.github.com/
         env:
           NODE_AUTH_TOKEN: ${{secrets.GITHUB_TOKEN}}
